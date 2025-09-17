@@ -1,0 +1,38 @@
+# Discord Reader Bot Configuration
+
+bot:
+  name: "Agency42 Discord Reader"
+  description: "Logs Discord messages to JSON for Claude analysis"
+  status: "invisible"  # online, idle, dnd, invisible
+
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  console_output: true
+
+channels:
+  # Channel monitoring configuration
+  monitor_all_guilds: false
+  specific_channels: []  # Will be populated from environment
+  ignore_categories: ["Private", "Admin"]
+
+messages:
+  # Message filtering and processing
+  ignore_bot_messages: true
+  ignore_system_messages: true
+  include_deleted_messages: false
+  include_edited_history: true
+  max_content_length: 4000  # Truncate very long messages
+
+file_management:
+  # JSON file organization
+  daily_files: true
+  compress_old_files: true
+  compression_days: 7
+  cleanup_days: 90  # Delete files older than 90 days
+
+performance:
+  # Bot performance settings
+  batch_size: 100  # Messages to process in batch
+  flush_interval: 60  # Seconds between file flushes
+  memory_limit: 500  # MB before forcing garbage collection
